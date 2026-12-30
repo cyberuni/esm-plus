@@ -12,10 +12,16 @@ jobs:
       os: '["ubuntu-latest", "windows-latest"]'
 
   release:
-    uses: repobuddy/.github/.github/workflows/pnpm-release-changeset.yml@v2
+    uses: repobuddy/.github/.github/workflows/pnpm-release-changeset-oidc.yml@v2
     needs: code
+    # Publishes through npm trusted publishing and uses the built-in token. Declaring
+    # `permissions:` drops unlisted scopes to none.
     permissions:
+      # Mints the OIDC token npm exchanges for publish credentials.
       id-token: write
+      # Pushes the version branch and tags.
       contents: write
+      # Opens the "version packages" PR.
       pull-requests: write
-    secrets: inherit
+      # Approves that PR's parked runs.
+      actions: write
