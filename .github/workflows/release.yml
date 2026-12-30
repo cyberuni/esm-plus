@@ -8,6 +8,8 @@ jobs:
     uses: repobuddy/.github/.github/workflows/pnpm-verify.yml@v2
     with:
       skip-playwright: true
+      # No macOS: its runners are often unavailable, and nothing here behaves differently on it.
+      os: '["ubuntu-latest", "windows-latest"]'
 
   release:
     uses: repobuddy/.github/.github/workflows/pnpm-release-changeset.yml@v2
